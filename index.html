@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram Mini</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080f19;
+  color: #e8f0fa;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.app {
+  width: 100%;
+  max-width: 360px;
+  min-height: 100vh;
+  margin: auto;
+  background: #101c2a;
+  border: 1px solid #26384c;
+}
+
+.header {
+  background: #172b40;
+  padding: 13px 10px;
+  border-bottom: 2px solid #28a8e9;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  color: #42b7f5;
+}
+
+.sub {
+  text-align: center;
+  color: #91a9bf;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.menu {
+  padding: 8px;
+}
+
+.item {
+  padding: 13px 10px;
+  margin: 7px 0;
+  background: #1b2a3a;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.item.selected {
+  background: #075b83;
+  border: 2px solid #54d5ff;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 0 8px #168fc5;
+}
+
+.chat {
+  display: none;
+  padding: 10px;
+}
+
+.messages {
+  height: 48vh;
+  min-height: 180px;
+  overflow-y: auto;
+  background: #0c1724;
+  border: 1px solid #26384c;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.message {
+  background: #1c3d53;
+  padding: 9px;
+  border-radius: 8px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.inputarea {
+  display: flex;
+  gap: 5px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  background: #172b40;
+  color: white;
+  border: 1px solid #42627c;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+button {
+  padding: 10px;
+  background: #168dcc;
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.emojis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.emojis button {
+  background: #24394e;
+  font-size: 19px;
+  padding: 6px;
+}
+
+.footer {
+  text-align: center;
+  padding: 12px;
+  color: #7891a8;
+  font-size: 10px;
+  border-top: 1px solid #26384c;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="header">✈ TELEGRAM MINI</div>
+  <div class="sub">NOKIA KEYPAD EDITION</div>
+
+  <div id="home" class="menu">
+    <div class="item selected" onclick="openTelegram()">✈ Open Telegram Web</div>
+    <div class="item" onclick="showChat()">💬 Mini Text Pad</div>
+    <div class="item" onclick="showAbout()">ℹ About</div>
+  </div>
+
+  <div id="chat" class="chat">
+    <div style="margin-bottom:10px;font-weight:bold;">💬 Text Pad</div>
+    <div class="messages" id="messages">
+      <div class="message">Welcome! Type your text below 😊</div>
+    </div>
+
+    <div class="inputarea">
+      <input id="msg" type="text" placeholder="Type message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="emojis">
+      <button onclick="addEmoji('😊')">😊</button>
+      <button onclick="addEmoji('😂')">😂</button>
+      <button onclick="addEmoji('❤️')">❤️</button>
+      <button onclick="addEmoji('👍')">👍</button>
+      <button onclick="addEmoji('🙏')">🙏</button>
+      <button onclick="addEmoji('🔥')">🔥</button>
+      <button onclick="addEmoji('😍')">😍</button>
+      <button onclick="addEmoji('😎')">😎</button>
+    </div>
+
+    <button onclick="goHome()">⬅ Back</button>
+  </div>
+
+  <div id="about" class="chat">
+    <p>Telegram Mini</p>
+    <p>Compact keypad-friendly interface.</p>
+    <p>Text and emojis only in Mini Text Pad.</p>
+    <button onclick="goHome()">⬅ Back</button>
+  </div>
+
+  <div class="footer">TELEGRAM MINI • NOKIA 3210</div>
+</div>
+
+<script>
+let selected = 0;
+
+function getItems() {
+  return [...document.querySelectorAll('#home .item')];
+}
+
+function highlight() {
+  const items = getItems();
+  items.forEach((item, index) => {
+    item.classList.toggle('selected', index === selected);
+  });
+}
+
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('home').style.display !== 'none') {
+    const items = getItems();
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selected = (selected + 1) % items.length;
+      highlight();
+    }
+
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selected = (selected - 1 + items.length) % items.length;
+      highlight();
+    }
+
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      items[selected].click();
+    }
+  }
+
+  if (e.key === 'Escape' || e.key === 'Backspace') {
+    if (document.getElementById('chat').style.display === 'block' ||
+        document.getElementById('about').style.display === 'block') {
+      goHome();
+    }
+  }
+});
+
+function openTelegram() {
+  window.open('https://web.telegram.org/a/', '_blank');
+}
+
+function showChat() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('about').style.display = 'none';
+  document.getElementById('chat').style.display = 'block';
+  document.getElementById('msg').focus();
+}
+
+function showAbout() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('chat').style.display = 'none';
+  document.getElementById('about').style.display = 'block';
+}
+
+function goHome() {
+  document.getElementById('chat').style.display = 'none';
+  document.getElementById('about').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+  selected = 0;
+  highlight();
+}
+
+function sendMessage() {
+  const input = document.getElementById('msg');
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  const div = document.createElement('div');
+  div.className = 'message';
+  div.textContent = value;
+  document.getElementById('messages').appendChild(div);
+
+  input.value = '';
+  document.getElementById('messages').scrollTop =
+    document.getElementById('messages').scrollHeight;
+}
+
+function addEmoji(emoji) {
+  const input = document.getElementById('msg');
+  input.value += emoji;
+  input.focus();
+}
+</script>
+</body>
+</html>
