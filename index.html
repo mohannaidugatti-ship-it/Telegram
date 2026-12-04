@@ -7,257 +7,111 @@
 <title>Telegram Mini</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
+  min-height: 100vh;
   background: #080f19;
-  color: #e8f0fa;
+  color: #ffffff;
   font-family: Arial, sans-serif;
-  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .app {
   width: 100%;
   max-width: 360px;
   min-height: 100vh;
-  margin: auto;
   background: #101c2a;
   border: 1px solid #26384c;
 }
 
 .header {
   background: #172b40;
-  padding: 13px 10px;
-  border-bottom: 2px solid #28a8e9;
-  font-size: 18px;
-  font-weight: bold;
+  padding: 18px 10px;
   text-align: center;
+  font-size: 20px;
+  font-weight: bold;
   color: #42b7f5;
+  border-bottom: 2px solid #28a8e9;
 }
 
 .sub {
   text-align: center;
   color: #91a9bf;
-  padding: 8px;
-  font-size: 11px;
+  padding: 12px;
+  font-size: 12px;
 }
 
-.menu, .chat { padding: 10px; }
+.content {
+  padding: 20px 12px;
+  text-align: center;
+}
 
-.item {
+.telegram-button {
   display: block;
   width: 100%;
-  text-align: left;
-  padding: 13px 10px;
-  margin: 7px 0;
-  background: #1b2a3a;
-  color: white;
-  border: 2px solid #33485e;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: normal;
-}
-
-.item:hover,
-.item:focus,
-.item:focus-visible,
-.item.selected {
+  padding: 18px 10px;
+  margin-top: 20px;
   background: #075b83;
-  border: 2px solid #ffffff;
-  color: #ffffff;
-  font-weight: bold;
-  outline: 3px solid #38caff;
-  outline-offset: 2px;
-  box-shadow: 0 0 12px #168fc5;
-}
-
-button, input {
-  font-family: inherit;
-}
-
-button:focus-visible,
-button:hover,
-input:focus-visible {
-  outline: 3px solid #38caff;
-  outline-offset: 2px;
-  border-color: white;
-}
-
-.messages {
-  height: 48vh;
-  min-height: 180px;
-  overflow-y: auto;
-  background: #0c1724;
-  border: 1px solid #26384c;
-  padding: 8px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-}
-
-.message {
-  background: #1c3d53;
-  padding: 9px;
+  color: white;
+  border: 3px solid #ffffff;
   border-radius: 8px;
-  margin: 7px 0;
-  overflow-wrap: anywhere;
-}
-
-.inputarea {
-  display: flex;
-  gap: 5px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  padding: 10px;
-  background: #172b40;
-  color: white;
-  border: 2px solid #42627c;
-  border-radius: 5px;
-  font-size: 14px;
-}
-
-button {
-  padding: 10px;
-  background: #168dcc;
-  color: white;
-  border: 2px solid #168dcc;
-  border-radius: 5px;
+  font-size: 17px;
   font-weight: bold;
-  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 0 12px #168fc5;
+  outline: 3px solid #38caff;
+  outline-offset: 3px;
 }
 
-.emojis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0;
-}
-
-.emojis button {
-  background: #24394e;
-  font-size: 19px;
-  padding: 6px;
+.telegram-button:hover,
+.telegram-button:focus,
+.telegram-button:focus-visible {
+  background: #168dcc;
+  border: 3px solid #ffffff;
+  outline: 4px solid #38caff;
+  outline-offset: 4px;
 }
 
 .footer {
+  margin-top: 35px;
+  padding: 14px;
   text-align: center;
-  padding: 12px;
   color: #7891a8;
-  font-size: 10px;
+  font-size: 11px;
   border-top: 1px solid #26384c;
 }
-
-#chat, #about { display: none; }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
-<div class="header">✈ TELEGRAM MINI</div>
-<div class="sub">NOKIA KEYPAD EDITION</div>
+  <div class="header">✈ TELEGRAM MINI</div>
 
-<div id="home" class="menu">
-  <button class="item selected" onclick="openTelegram()">
-    ✈ Open Telegram Web
-  </button>
-  <button class="item" onclick="showChat()">
-    💬 Mini Text Pad
-  </button>
-  <button class="item" onclick="showAbout()">
-    ℹ About
-  </button>
-</div>
-
-<div id="chat" class="chat">
-  <div style="margin-bottom:10px;font-weight:bold;">💬 Text Pad</div>
-
-  <div class="messages" id="messages">
-    <div class="message">Welcome! Type your text below 😊</div>
+  <div class="sub">
+    NOKIA 3210 EDITION
   </div>
 
-  <div class="inputarea">
-    <input id="msg" type="text" placeholder="Type message...">
-    <button onclick="sendMessage()">Send</button>
+  <div class="content">
+    <a class="telegram-button"
+       href="https://web.telegram.org/a/"
+       target="_blank">
+       ✈ OPEN TELEGRAM
+    </a>
   </div>
 
-  <div class="emojis">
-    <button onclick="addEmoji('😊')">😊</button>
-    <button onclick="addEmoji('😂')">😂</button>
-    <button onclick="addEmoji('❤️')">❤️</button>
-    <button onclick="addEmoji('👍')">👍</button>
-    <button onclick="addEmoji('🙏')">🙏</button>
-    <button onclick="addEmoji('🔥')">🔥</button>
-    <button onclick="addEmoji('😍')">😍</button>
-    <button onclick="addEmoji('😎')">😎</button>
+  <div class="footer">
+    TELEGRAM MINI • NOKIA 3210
   </div>
 
-  <button onclick="goHome()">⬅ Back</button>
 </div>
-
-<div id="about" class="chat">
-  <p>Telegram Mini</p>
-  <p>Compact keypad-friendly interface.</p>
-  <p>Text and emojis only in Mini Text Pad.</p>
-  <button onclick="goHome()">⬅ Back</button>
-</div>
-
-<div class="footer">TELEGRAM MINI • NOKIA 3210</div>
-</div>
-
-<script>
-function openTelegram() {
-  window.open('https://web.telegram.org/a/', '_blank');
-}
-
-function showChat() {
-  document.getElementById('home').style.display = 'none';
-  document.getElementById('about').style.display = 'none';
-  document.getElementById('chat').style.display = 'block';
-}
-
-function showAbout() {
-  document.getElementById('home').style.display = 'none';
-  document.getElementById('chat').style.display = 'none';
-  document.getElementById('about').style.display = 'block';
-}
-
-function goHome() {
-  document.getElementById('chat').style.display = 'none';
-  document.getElementById('about').style.display = 'none';
-  document.getElementById('home').style.display = 'block';
-  document.querySelector('#home .item').focus();
-}
-
-function sendMessage() {
-  const input = document.getElementById('msg');
-  const value = input.value.trim();
-
-  if (!value) return;
-
-  const div = document.createElement('div');
-  div.className = 'message';
-  div.textContent = value;
-
-  document.getElementById('messages').appendChild(div);
-  input.value = '';
-
-  document.getElementById('messages').scrollTop =
-    document.getElementById('messages').scrollHeight;
-
-  input.focus();
-}
-
-function addEmoji(emoji) {
-  const input = document.getElementById('msg');
-  input.value += emoji;
-  input.focus();
-}
-</script>
 
 </body>
 </html>
