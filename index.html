@@ -7,9 +7,7 @@
 <title>Telegram Mini</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -45,30 +43,46 @@ body {
   font-size: 11px;
 }
 
-.menu {
-  padding: 8px;
-}
+.menu, .chat { padding: 10px; }
 
 .item {
+  display: block;
+  width: 100%;
+  text-align: left;
   padding: 13px 10px;
   margin: 7px 0;
   background: #1b2a3a;
-  border: 2px solid transparent;
+  color: white;
+  border: 2px solid #33485e;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 14px;
+  font-weight: normal;
 }
 
+.item:hover,
+.item:focus,
+.item:focus-visible,
 .item.selected {
   background: #075b83;
-  border: 2px solid #54d5ff;
-  color: white;
+  border: 2px solid #ffffff;
+  color: #ffffff;
   font-weight: bold;
-  box-shadow: 0 0 8px #168fc5;
+  outline: 3px solid #38caff;
+  outline-offset: 2px;
+  box-shadow: 0 0 12px #168fc5;
 }
 
-.chat {
-  display: none;
-  padding: 10px;
+button, input {
+  font-family: inherit;
+}
+
+button:focus-visible,
+button:hover,
+input:focus-visible {
+  outline: 3px solid #38caff;
+  outline-offset: 2px;
+  border-color: white;
 }
 
 .messages {
@@ -101,7 +115,7 @@ input {
   padding: 10px;
   background: #172b40;
   color: white;
-  border: 1px solid #42627c;
+  border: 2px solid #42627c;
   border-radius: 5px;
   font-size: 14px;
 }
@@ -110,9 +124,10 @@ button {
   padding: 10px;
   background: #168dcc;
   color: white;
-  border: 0;
+  border: 2px solid #168dcc;
   border-radius: 5px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .emojis {
@@ -135,100 +150,66 @@ button {
   font-size: 10px;
   border-top: 1px solid #26384c;
 }
+
+#chat, #about { display: none; }
 </style>
 </head>
 
 <body>
 <div class="app">
 
-  <div class="header">✈ TELEGRAM MINI</div>
-  <div class="sub">NOKIA KEYPAD EDITION</div>
+<div class="header">✈ TELEGRAM MINI</div>
+<div class="sub">NOKIA KEYPAD EDITION</div>
 
-  <div id="home" class="menu">
-    <div class="item selected" onclick="openTelegram()">✈ Open Telegram Web</div>
-    <div class="item" onclick="showChat()">💬 Mini Text Pad</div>
-    <div class="item" onclick="showAbout()">ℹ About</div>
+<div id="home" class="menu">
+  <button class="item selected" onclick="openTelegram()">
+    ✈ Open Telegram Web
+  </button>
+  <button class="item" onclick="showChat()">
+    💬 Mini Text Pad
+  </button>
+  <button class="item" onclick="showAbout()">
+    ℹ About
+  </button>
+</div>
+
+<div id="chat" class="chat">
+  <div style="margin-bottom:10px;font-weight:bold;">💬 Text Pad</div>
+
+  <div class="messages" id="messages">
+    <div class="message">Welcome! Type your text below 😊</div>
   </div>
 
-  <div id="chat" class="chat">
-    <div style="margin-bottom:10px;font-weight:bold;">💬 Text Pad</div>
-    <div class="messages" id="messages">
-      <div class="message">Welcome! Type your text below 😊</div>
-    </div>
-
-    <div class="inputarea">
-      <input id="msg" type="text" placeholder="Type message...">
-      <button onclick="sendMessage()">Send</button>
-    </div>
-
-    <div class="emojis">
-      <button onclick="addEmoji('😊')">😊</button>
-      <button onclick="addEmoji('😂')">😂</button>
-      <button onclick="addEmoji('❤️')">❤️</button>
-      <button onclick="addEmoji('👍')">👍</button>
-      <button onclick="addEmoji('🙏')">🙏</button>
-      <button onclick="addEmoji('🔥')">🔥</button>
-      <button onclick="addEmoji('😍')">😍</button>
-      <button onclick="addEmoji('😎')">😎</button>
-    </div>
-
-    <button onclick="goHome()">⬅ Back</button>
+  <div class="inputarea">
+    <input id="msg" type="text" placeholder="Type message...">
+    <button onclick="sendMessage()">Send</button>
   </div>
 
-  <div id="about" class="chat">
-    <p>Telegram Mini</p>
-    <p>Compact keypad-friendly interface.</p>
-    <p>Text and emojis only in Mini Text Pad.</p>
-    <button onclick="goHome()">⬅ Back</button>
+  <div class="emojis">
+    <button onclick="addEmoji('😊')">😊</button>
+    <button onclick="addEmoji('😂')">😂</button>
+    <button onclick="addEmoji('❤️')">❤️</button>
+    <button onclick="addEmoji('👍')">👍</button>
+    <button onclick="addEmoji('🙏')">🙏</button>
+    <button onclick="addEmoji('🔥')">🔥</button>
+    <button onclick="addEmoji('😍')">😍</button>
+    <button onclick="addEmoji('😎')">😎</button>
   </div>
 
-  <div class="footer">TELEGRAM MINI • NOKIA 3210</div>
+  <button onclick="goHome()">⬅ Back</button>
+</div>
+
+<div id="about" class="chat">
+  <p>Telegram Mini</p>
+  <p>Compact keypad-friendly interface.</p>
+  <p>Text and emojis only in Mini Text Pad.</p>
+  <button onclick="goHome()">⬅ Back</button>
+</div>
+
+<div class="footer">TELEGRAM MINI • NOKIA 3210</div>
 </div>
 
 <script>
-let selected = 0;
-
-function getItems() {
-  return [...document.querySelectorAll('#home .item')];
-}
-
-function highlight() {
-  const items = getItems();
-  items.forEach((item, index) => {
-    item.classList.toggle('selected', index === selected);
-  });
-}
-
-document.addEventListener('keydown', function(e) {
-  if (document.getElementById('home').style.display !== 'none') {
-    const items = getItems();
-
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      selected = (selected + 1) % items.length;
-      highlight();
-    }
-
-    if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      selected = (selected - 1 + items.length) % items.length;
-      highlight();
-    }
-
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      items[selected].click();
-    }
-  }
-
-  if (e.key === 'Escape' || e.key === 'Backspace') {
-    if (document.getElementById('chat').style.display === 'block' ||
-        document.getElementById('about').style.display === 'block') {
-      goHome();
-    }
-  }
-});
-
 function openTelegram() {
   window.open('https://web.telegram.org/a/', '_blank');
 }
@@ -237,7 +218,6 @@ function showChat() {
   document.getElementById('home').style.display = 'none';
   document.getElementById('about').style.display = 'none';
   document.getElementById('chat').style.display = 'block';
-  document.getElementById('msg').focus();
 }
 
 function showAbout() {
@@ -250,8 +230,7 @@ function goHome() {
   document.getElementById('chat').style.display = 'none';
   document.getElementById('about').style.display = 'none';
   document.getElementById('home').style.display = 'block';
-  selected = 0;
-  highlight();
+  document.querySelector('#home .item').focus();
 }
 
 function sendMessage() {
@@ -263,11 +242,14 @@ function sendMessage() {
   const div = document.createElement('div');
   div.className = 'message';
   div.textContent = value;
-  document.getElementById('messages').appendChild(div);
 
+  document.getElementById('messages').appendChild(div);
   input.value = '';
+
   document.getElementById('messages').scrollTop =
     document.getElementById('messages').scrollHeight;
+
+  input.focus();
 }
 
 function addEmoji(emoji) {
@@ -276,5 +258,6 @@ function addEmoji(emoji) {
   input.focus();
 }
 </script>
+
 </body>
 </html>
